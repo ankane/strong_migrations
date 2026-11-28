@@ -695,7 +695,7 @@ end
 In Postgres, enforcing a check constraint blocks reads and writes while every row is checked.
 
 ```ruby
-class AddCheckConstraint < ActiveRecord::Migration[8.2]
+class EnforceCheckConstraint < ActiveRecord::Migration[8.2]
   def change
     change_check_constraint :users, name: "price_check", enforced: true
   end
@@ -707,7 +707,7 @@ end
 Recreate the check constraint without validating existing rows:
 
 ```ruby
-class AddCheckConstraint < ActiveRecord::Migration[8.2]
+class RecreateCheckConstraint < ActiveRecord::Migration[8.2]
   def change
     remove_check_constraint :users, name: "price_check"
     add_check_constraint :users, "price > 0", name: "price_check", validate: false
