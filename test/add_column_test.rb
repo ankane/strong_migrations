@@ -47,13 +47,13 @@ class AddColumnTest < Minitest::Test
     assert_unsafe AddColumnJson
   end
 
-  def test_generated_stored
-    assert_unsafe AddColumnGeneratedStored
+  def test_virtual
+    skip if postgresql? && postgresql_version < 18
+    assert_safe AddColumnVirtual
   end
 
-  def test_generated_virtual
-    skip "requires Postgres 18+" if postgresql?
-    assert_safe AddColumnGeneratedVirtual
+  def test_virtual_stored
+    assert_unsafe AddColumnVirtualStored
   end
 
   def test_primary_key

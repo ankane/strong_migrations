@@ -69,15 +69,15 @@ class AddColumnJson < TestMigration
   end
 end
 
-class AddColumnGeneratedStored < TestMigration
+class AddColumnVirtual < TestMigration
   def change
-    add_column :users, :nice, :virtual, type: :string, as: "LOWER(city)", stored: true
+    add_column :users, :nice, :virtual, type: :string, as: "LOWER(city)"
   end
 end
 
-class AddColumnGeneratedVirtual < TestMigration
+class AddColumnVirtualStored < TestMigration
   def change
-    add_column :users, :nice, :virtual, type: :string, as: "LOWER(city)"
+    add_column :users, :nice, :virtual, type: :string, as: "LOWER(city)", stored: true
   end
 end
 
