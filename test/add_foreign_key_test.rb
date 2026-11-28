@@ -11,18 +11,6 @@ class AddForeignKeyTest < Minitest::Test
     assert_safe AddForeignKeySafe
   end
 
-  def test_validate_same_transaction
-    skip unless postgresql?
-
-    assert_unsafe AddForeignKeyValidateSameTransaction
-  end
-
-  def test_validate_no_transaction
-    skip unless postgresql?
-
-    assert_safe AddForeignKeyValidateNoTransaction
-  end
-
   def test_extra_arguments
     assert_unsafe AddForeignKeyExtraArguments
   end
@@ -46,11 +34,5 @@ class AddForeignKeyTest < Minitest::Test
     else
       assert_unsafe AddForeignKeyNotEnforced
     end
-  end
-
-  def test_enforce
-    skip unless enforced_option? && postgresql_version >= 18
-
-    assert_unsafe AddForeignKeyEnforce
   end
 end

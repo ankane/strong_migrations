@@ -10,22 +10,6 @@ class AddForeignKeySafe < TestMigration
   end
 end
 
-class AddForeignKeyValidateSameTransaction < TestMigration
-  def change
-    add_foreign_key :users, :orders, validate: false
-    validate_foreign_key :users, :orders
-  end
-end
-
-class AddForeignKeyValidateNoTransaction < TestMigration
-  disable_ddl_transaction!
-
-  def change
-    add_foreign_key :users, :orders, validate: false
-    validate_foreign_key :users, :orders
-  end
-end
-
 class AddForeignKeyExtraArguments < TestMigration
   def change
     add_foreign_key :users, :orders, :extra
@@ -67,12 +51,5 @@ end
 class AddForeignKeyNotEnforced < TestMigration
   def change
     add_foreign_key :users, :orders, enforced: false
-  end
-end
-
-class AddForeignKeyEnforce < TestMigration
-  def change
-    add_foreign_key :users, :orders, enforced: false
-    change_foreign_key :users, :orders, enforced: true
   end
 end

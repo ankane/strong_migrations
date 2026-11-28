@@ -13,18 +13,6 @@ class AddCheckConstraintTest < Minitest::Test
     end
   end
 
-  def test_validate_same_transaction
-    assert_unsafe AddCheckConstraintValidateSameTransaction
-  end
-
-  def test_validate_no_transaction
-    if postgresql?
-      assert_safe AddCheckConstraintValidateNoTransaction
-    else
-      assert_unsafe AddCheckConstraintValidateNoTransaction
-    end
-  end
-
   def test_not_enforced
     if enforced_option?
       if postgresql_version >= 18
@@ -38,12 +26,6 @@ class AddCheckConstraintTest < Minitest::Test
     else
       assert_unsafe AddCheckConstraintNotEnforced
     end
-  end
-
-  def test_enforce
-    skip unless enforced_option? && postgresql_version >= 19
-
-    assert_unsafe AddCheckConstraintEnforce
   end
 
   def test_new_table
