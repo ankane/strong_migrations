@@ -29,7 +29,7 @@ class AddForeignKeyTest < Minitest::Test
         error = assert_raises(ArgumentError) do
           migrate AddForeignKeyNotEnforced
         end
-        assert_match "NOT ENFORCED check constraints require PostgreSQL 18+", error.message
+        assert_match "NOT ENFORCED foreign key constraints require PostgreSQL 18.4+", error.message
       end
     else
       assert_unsafe AddForeignKeyNotEnforced
