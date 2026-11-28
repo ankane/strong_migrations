@@ -709,7 +709,7 @@ Recreate the check constraint without validating existing rows:
 ```ruby
 class AddCheckConstraint < ActiveRecord::Migration[8.2]
   def change
-    remove_check_constraint :users, "price > 0"
+    remove_check_constraint :users, name: "price_check"
     add_check_constraint :users, "price > 0", name: "price_check", validate: false
   end
 end
