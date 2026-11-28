@@ -291,7 +291,7 @@ end",
 Use disable_ddl_transaction! or a separate migration.",
 
     add_check_constraint:
-"Adding a check constraint key blocks reads and writes while every row is checked.
+"Adding a check constraint blocks reads and writes while every row is checked.
 Instead, add the check constraint without validating existing rows,
 then validate them in a separate migration.
 
