@@ -32,4 +32,25 @@ class AddForeignKeyTest < Minitest::Test
 
     assert_safe AddForeignKeyNoChecks
   end
+
+  def test_not_enforced
+    if enforced_option?
+      if postgresql_version >= 18
+        assert_safe AddForeignKeyNotEnforced
+      else
+        error = assert_raises(ArgumentError) do
+          migrate AddForeignKeyNotEnforced
+        end
+        assert_match "NOT ENFORCED check constraints require PostgreSQL 18+", error.message
+      end
+    else
+      assert_unsafe AddForeignKeyNotEnforced
+    end
+  end
+
+  def test_enforce
+    skip unless enforced_option? && postgresql_version >= 18
+
+    assert_unsafe AddForeignKeyEnforce
+  end
 end

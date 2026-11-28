@@ -80,6 +80,7 @@ Postgres-specific checks:
 - [adding a json column](#adding-a-json-column)
 - [adding a column with a volatile default value](#adding-a-column-with-a-volatile-default-value)
 - [setting NOT NULL on an existing column](#setting-not-null-on-an-existing-column)
+- [enforcing a foreign key](#enforcing-a-foreign-key) [unreleased]
 - [enforcing a check constraint](#enforcing-a-check-constraint) [unreleased]
 - [renaming an enum value](#renaming-an-enum-value)
 - [renaming a schema](#renaming-a-schema)
@@ -684,6 +685,43 @@ class ValidateSomeColumnNotNull < ActiveRecord::Migration[8.1]
   def down
     add_check_constraint :users, "some_column IS NOT NULL", name: "users_some_column_null", validate: false
     change_column_null :users, :some_column, true
+  end
+end
+```
+
+### Enforcing a foreign key
+
+#### Bad
+
+In Postgres, enforcing a foreign key blocks reads and writes while every row is checked.
+
+```ruby
+class EnforceForeignKey < ActiveRecord::Migration[8.2]
+  def change
+    change_foreign_key :users, :orders, enforced: true
+  end
+end
+```
+
+#### Good
+
+Recreate the foreign key without validating existing rows:
+
+```ruby
+class RecreateForeignKey < ActiveRecord::Migration[8.2]
+  def change
+    remove_foreign_key :users, :orders
+    add_foreign_key :users, :orders, validate: false
+  end
+end
+```
+
+Then validate them in a separate migration.
+
+```ruby
+class ValidateForeignKey < ActiveRecord::Migration[8.2]
+  def change
+    validate_foreign_key :users, :orders
   end
 end
 ```

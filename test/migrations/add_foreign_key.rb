@@ -63,3 +63,16 @@ class AddForeignKeyNoChecks < TestMigration
     remove_foreign_key :users, :orders
   end
 end
+
+class AddForeignKeyNotEnforced < TestMigration
+  def change
+    add_foreign_key :users, :orders, enforced: false
+  end
+end
+
+class AddForeignKeyEnforce < TestMigration
+  def change
+    add_foreign_key :users, :orders, enforced: false
+    change_foreign_key :users, :orders, enforced: true
+  end
+end

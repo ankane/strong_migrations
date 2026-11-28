@@ -1,5 +1,6 @@
 ## 2.9.0 (unreleased)
 
+- Added check for `change_foreign_key` with Postgres
 - Added check for `change_check_constraint` with Postgres
 
 ## 2.8.0 (2026-05-14)

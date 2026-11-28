@@ -319,6 +319,11 @@ Use disable_ddl_transaction! or a separate migration.",
 Instead, recreate the check constraint without validating existing rows,
 then validate them in a separate migration.",
 
+    change_foreign_key:
+"Enforcing a foreign key blocks reads and writes while every row is checked.
+Instead, recreate the foreign key without validating existing rows,
+then validate them in a separate migration.",
+
     add_exclusion_constraint:
 "Adding an exclusion constraint blocks reads and writes while every row is checked.",
 

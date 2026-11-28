@@ -61,6 +61,8 @@ module StrongMigrations
           check_add_unique_constraint(*args)
         when :change_check_constraint
           check_change_check_constraint(*args)
+        when :change_foreign_key
+          check_change_foreign_key(*args)
         when :change_column
           check_change_column(*args)
         when :change_column_default

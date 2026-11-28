@@ -118,7 +118,7 @@ module StrongMigrations
       from_table, to_table = args
 
       validate = options.fetch(:validate, true)
-      if postgresql? && validate
+      if postgresql? && validate && (ar_version < 8.2 || options[:enforced] != false)
         if StrongMigrations.safe_by_default
           safe_add_foreign_key(*args, **options)
           throw :safe
@@ -267,6 +267,14 @@ module StrongMigrations
 
       if postgresql? && ar_version >= 8.2 && options[:enforced]
         raise_error :change_check_constraint
+      end
+    end
+
+    def check_change_foreign_key(*args)
+      options = args.extract_options!
+
+      if postgresql? && ar_version >= 8.2 && options[:enforced]
+        raise_error :change_foreign_key
       end
     end
 
