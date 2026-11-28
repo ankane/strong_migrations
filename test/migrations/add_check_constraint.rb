@@ -10,7 +10,7 @@ class AddCheckConstraintSafe < TestMigration
   end
 end
 
-class AddCheckConstraintNotEnforced < TestMigration
+class AddCheckConstraintEnforcedFalse < TestMigration
   def change
     add_check_constraint :users, "credit_score > 0", enforced: false
   end
