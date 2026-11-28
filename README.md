@@ -80,6 +80,7 @@ Postgres-specific checks:
 - [adding a json column](#adding-a-json-column)
 - [adding a column with a volatile default value](#adding-a-column-with-a-volatile-default-value)
 - [setting NOT NULL on an existing column](#setting-not-null-on-an-existing-column)
+- [enforcing a check constraint](#enforcing-a-check-constraint) [unreleased]
 - [renaming an enum value](#renaming-an-enum-value)
 - [renaming a schema](#renaming-a-schema)
 
@@ -683,6 +684,43 @@ class ValidateSomeColumnNotNull < ActiveRecord::Migration[8.1]
   def down
     add_check_constraint :users, "some_column IS NOT NULL", name: "users_some_column_null", validate: false
     change_column_null :users, :some_column, true
+  end
+end
+```
+
+### Enforcing a check constraint
+
+#### Bad
+
+In Postgres, enforcing a check constraint blocks reads and writes while every row is checked.
+
+```ruby
+class AddCheckConstraint < ActiveRecord::Migration[8.2]
+  def change
+    change_check_constraint :users, name: "price_check", enforced: true
+  end
+end
+```
+
+#### Good
+
+Recreate the check constraint without validating existing rows:
+
+```ruby
+class AddCheckConstraint < ActiveRecord::Migration[8.2]
+  def change
+    remove_check_constraint :users, "price > 0"
+    add_check_constraint :users, "price > 0", name: "price_check", validate: false
+  end
+end
+```
+
+Then validate them in a separate migration.
+
+```ruby
+class ValidateCheckConstraint < ActiveRecord::Migration[8.2]
+  def change
+    validate_check_constraint :users, name: "price_check"
   end
 end
 ```
