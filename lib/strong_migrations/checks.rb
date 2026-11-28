@@ -175,7 +175,8 @@ module StrongMigrations
 
         foreign_key_value = options[:foreign_key]
         validate_false = foreign_key_value.is_a?(Hash) && foreign_key_value[:validate] == false
-        foreign_key_unsafe = foreign_key_value && !validate_false
+        enforced_false = ar_version >= 8.2 && foreign_key_value.is_a?(Hash) && foreign_key_value[:enforced] == false
+        foreign_key_unsafe = foreign_key_value && !(validate_false || enforced_false)
 
         if index_unsafe || foreign_key_unsafe
           if index_value.is_a?(Hash)

@@ -40,6 +40,12 @@ class AddReferenceForeignKeyValidateFalseIndex < TestMigration
   end
 end
 
+class AddReferenceForeignKeyEnforcedFalse < TestMigration
+  def change
+    add_reference :users, :device, foreign_key: {enforced: false}, index: false
+  end
+end
+
 class AddReferenceForeignKeyToTable < TestMigration
   def change
     add_reference :users, :device, foreign_key: {to_table: :users}, index: false
