@@ -47,9 +47,9 @@ class AddReferenceTest < Minitest::Test
     assert_safe AddReferenceForeignKeyValidateFalse
   end
 
-  def test_foreign_key_enforced_false
+  def test_foreign_key_not_enforced
     skip unless enforced_option? && postgresql_version >= 18
-    assert_safe AddReferenceForeignKeyEnforcedFalse
+    assert_safe AddReferenceForeignKeyNotEnforced
   end
 
   def test_add_belongs_to
