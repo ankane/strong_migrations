@@ -153,6 +153,10 @@ class Minitest::Test
   def lock_option?
     (mysql? || mariadb?) && ar_version >= 8.2
   end
+
+  def enforced_option?
+    postgresql? && ar_version >= 8.2
+  end
 end
 
 StrongMigrations.add_check do |method, args|

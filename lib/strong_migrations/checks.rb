@@ -8,7 +8,7 @@ module StrongMigrations
       table, expression = args
 
       if !new_table?(table)
-        if postgresql? && options[:validate] != false
+        if postgresql? && options[:validate] != false && (ar_version < 8.2 || options[:enforced] != false)
           add_options = options.merge(validate: false)
           name = options[:name] || connection.check_constraint_options(table, expression, options)[:name]
           validate_options = {name: name}
@@ -259,6 +259,14 @@ module StrongMigrations
           index_command: command_str("add_index", [table, column, {unique: true, algorithm: :concurrently}]),
           constraint_command: command_str("add_unique_constraint", [table, {using_index: index_name}]),
           remove_command: command_str("remove_unique_constraint", [table, column])
+      end
+    end
+
+    def check_change_check_constraint(*args)
+      options = args.extract_options!
+
+      if postgresql? && ar_version >= 8.2 && options[:enforced]
+        raise_error :change_check_constraint
       end
     end
 

@@ -25,6 +25,27 @@ class AddCheckConstraintTest < Minitest::Test
     end
   end
 
+  def test_not_enforced
+    if enforced_option?
+      if postgresql_version >= 18
+        assert_safe AddCheckConstraintNotEnforced
+      else
+        error = assert_raises(ArgumentError) do
+          migrate AddCheckConstraintNotEnforced
+        end
+        assert_match "NOT ENFORCED check constraints require PostgreSQL 18+", error.message
+      end
+    else
+      assert_unsafe AddCheckConstraintNotEnforced
+    end
+  end
+
+  def test_enforce
+    skip unless enforced_option? && postgresql_version >= 19
+
+    assert_unsafe AddCheckConstraintEnforce
+  end
+
   def test_new_table
     assert_safe AddCheckConstraintNewTable
   end

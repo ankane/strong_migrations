@@ -314,6 +314,11 @@ end",
 "Validating a check constraint while writes are blocked is dangerous.
 Use disable_ddl_transaction! or a separate migration.",
 
+    change_check_constraint:
+"Enforcing a check constraint blocks reads and writes while every row is checked.
+Instead, recreate the check constraint without validating existing rows,
+then validate them in a separate migration.",
+
     add_exclusion_constraint:
 "Adding an exclusion constraint blocks reads and writes while every row is checked.",
 
