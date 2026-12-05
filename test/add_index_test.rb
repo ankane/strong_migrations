@@ -113,16 +113,6 @@ class AddIndexTest < Minitest::Test
     assert_argument_error AddIndexConcurrentlyExtraArguments
   end
 
-  def test_corruption
-    # TODO fix
-    skip # unless postgresql?
-    outside_developer_env do
-      with_target_version(14.3) do
-        assert_unsafe AddIndexConcurrently, "can cause silent data corruption in Postgres 14.0 to 14.3"
-      end
-    end
-  end
-
   def test_remove_invalid_indexes
     skip unless postgresql?
 

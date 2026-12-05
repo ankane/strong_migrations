@@ -6,7 +6,7 @@ module StrongMigrations
       end
 
       def min_version
-        "12"
+        "15"
       end
 
       def server_version
@@ -143,13 +143,6 @@ module StrongMigrations
             pid = pg_backend_pid()
         SQL
         select_all(query.squish).any?
-      end
-
-      # only check in non-developer environments (where actual server version is used)
-      def index_corruption?
-        server_version >= Gem::Version.new("14.0") &&
-          server_version < Gem::Version.new("14.4") &&
-          !StrongMigrations.developer_env?
       end
 
       # default to true if unsure

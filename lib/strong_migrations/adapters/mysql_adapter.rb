@@ -8,7 +8,7 @@ module StrongMigrations
       end
 
       def min_version
-        "8.0"
+        "8.4"
       end
 
       def server_version

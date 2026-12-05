@@ -6,7 +6,7 @@ module StrongMigrations
       end
 
       def min_version
-        "10.5"
+        "10.11"
       end
 
       def server_version

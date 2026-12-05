@@ -4,6 +4,7 @@
 - Added check for `change_check_constraint` with Postgres
 - Fixed `remove_invalid_indexes` with expression indexes
 - Dropped support for Active Record < 8
+- Dropped support for Postgres < 15, MySQL < 8.4, and MariaDB < 10.11
 
 ## 2.8.0 (2026-05-14)
 
