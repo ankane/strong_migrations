@@ -34,12 +34,12 @@ class AlphabetizeSchemaTest < Minitest::Test
   def test_virtual_column
     skip unless mysql? || mariadb?
 
-    migrate AddColumnGeneratedVirtual
+    migrate AddColumnVirtualStored
     schema =
       with_option(:alphabetize_schema, true) do
         dump_schema
       end
-    migrate AddColumnGeneratedVirtual, direction: :down
+    migrate AddColumnVirtualStored, direction: :down
     assert_match "t.virtual", schema
   end
 
