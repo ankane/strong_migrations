@@ -48,7 +48,7 @@ class AddColumnTest < Minitest::Test
   end
 
   def test_virtual
-    skip if postgresql? && postgresql_version < 18
+    skip if postgresql? && (postgresql_version < 18 || ar_version < 8.1)
     assert_safe AddColumnVirtual
   end
 
