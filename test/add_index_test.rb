@@ -150,4 +150,32 @@ class AddIndexTest < Minitest::Test
 
     migrate AddIndexConcurrently, direction: :down
   end
+
+  def test_remove_invalid_indexes_expression
+    skip unless postgresql?
+
+    with_locked_table("users") do
+      with_lock_timeout(0.1) do
+        assert_raises(ActiveRecord::LockWaitTimeout) do
+          migrate AddIndexConcurrentlyExpression
+        end
+      end
+    end
+
+    assert_raises(ActiveRecord::StatementInvalid) do
+      migrate AddIndexConcurrentlyExpression
+    end
+
+    with_option(:remove_invalid_indexes, true) do
+      migrate AddIndexConcurrentlyExpression
+
+      # fail if trying to add the same index in a future migration
+      error = assert_raises(ActiveRecord::StatementInvalid) do
+        migrate AddIndexConcurrentlyExpression
+      end
+      assert_kind_of PG::DuplicateTable, error.cause
+    end
+
+    migrate AddIndexConcurrentlyExpression, direction: :down
+  end
 end

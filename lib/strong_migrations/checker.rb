@@ -287,12 +287,16 @@ module StrongMigrations
     def remove_invalid_index_if_needed(*args)
       options = args.extract_options!
 
-      # ensures has same options as existing index
-      # check args to avoid errors with index_exists?
-      return unless args.size == 2 && connection.index_exists?(*args, **options.merge(valid: false))
+      return unless args.size == 2
 
       table, columns = args
       index_name = options.fetch(:name, connection.index_name(table, columns))
+
+      # ensures has same options as existing index
+      # check name instead of columns since expressions may not match exactly
+      # and name is ultimately what will conflict
+      # it probably makes sense to only check name in future
+      return unless connection.index_exists?(table, **options.merge(name: index_name, valid: false))
 
       @migration.say("Attempting to remove invalid index")
       without_retries do

@@ -2,6 +2,7 @@
 
 - Added check for `change_foreign_key` with Postgres
 - Added check for `change_check_constraint` with Postgres
+- Fixed `remove_invalid_indexes` with expression indexes
 
 ## 2.8.0 (2026-05-14)
 

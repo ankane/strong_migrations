@@ -35,6 +35,14 @@ class AddIndexConcurrently < TestMigration
   end
 end
 
+class AddIndexConcurrentlyExpression < TestMigration
+  disable_ddl_transaction!
+
+  def change
+    add_index :users, "lower(name)", algorithm: :concurrently
+  end
+end
+
 class AddIndexAlgorithmCopy < TestMigration
   def change
     add_index :users, :name, algorithm: :copy
