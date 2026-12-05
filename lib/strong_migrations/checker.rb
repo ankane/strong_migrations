@@ -296,7 +296,7 @@ module StrongMigrations
       # check name instead of columns since expressions may not match exactly
       # and name is ultimately what will conflict
       # it probably makes sense to only check name in future
-      return unless connection.index_exists?(table, **options.merge(name: index_name, valid: false))
+      return unless connection.index_exists?(table, nil, **options.merge(name: index_name, valid: false))
 
       @migration.say("Attempting to remove invalid index")
       without_retries do
