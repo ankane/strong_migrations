@@ -1,8 +1,9 @@
-## 2.9.0 (unreleased)
+## 3.0.0 (unreleased)
 
 - Added check for `change_foreign_key` with Postgres
 - Added check for `change_check_constraint` with Postgres
 - Fixed `remove_invalid_indexes` with expression indexes
+- Dropped support for Active Record < 8
 
 ## 2.8.0 (2026-05-14)
 
