@@ -1,4 +1,4 @@
-## 3.0.0 (unreleased)
+## 3.0.0 (2026-12-06)
 
 - Added check for `change_foreign_key` with Postgres
 - Added check for `change_check_constraint` with Postgres

@@ -80,8 +80,8 @@ Postgres-specific checks:
 - [adding a json column](#adding-a-json-column)
 - [adding a column with a volatile default value](#adding-a-column-with-a-volatile-default-value)
 - [setting NOT NULL on an existing column](#setting-not-null-on-an-existing-column)
-- [enforcing a foreign key](#enforcing-a-foreign-key) [unreleased]
-- [enforcing a check constraint](#enforcing-a-check-constraint) [unreleased]
+- [enforcing a foreign key](#enforcing-a-foreign-key)
+- [enforcing a check constraint](#enforcing-a-check-constraint)
 - [renaming an enum value](#renaming-an-enum-value)
 - [renaming a schema](#renaming-a-schema)
 
