@@ -3,7 +3,7 @@
 - Added check for `change_foreign_key` with Postgres
 - Added check for `change_check_constraint` with Postgres
 - Fixed `remove_invalid_indexes` with expression indexes
-- Fixed error message for `add_index` with partitioned tables
+- Fixed instructions for `add_index` with partitioned tables
 - Dropped support for Active Record < 8
 - Dropped support for Postgres < 15, MySQL < 8.4, and MariaDB < 10.11
 
