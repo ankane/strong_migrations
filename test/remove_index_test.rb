@@ -68,9 +68,15 @@ class RemoveIndexTest < Minitest::Test
   private
 
   def with_check_enabled(key)
-    StrongMigrations.enable_check(key)
-    yield
-  ensure
-    StrongMigrations.disable_check(key)
+    if StrongMigrations.check_enabled?(key)
+      yield
+    else
+      begin
+        StrongMigrations.enable_check(key)
+        yield
+      ensure
+        StrongMigrations.disable_check(key)
+      end
+    end
   end
 end
