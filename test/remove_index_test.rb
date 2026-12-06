@@ -17,6 +17,20 @@ class RemoveIndexTest < Minitest::Test
     end
   end
 
+  def test_partitioned
+    skip unless postgresql?
+    with_safety_assured do
+      migrate AddIndexPartitioned
+    end
+
+    begin
+      StrongMigrations.enable_check(:remove_index)
+      assert_safe RemoveIndexPartitioned
+    ensure
+      StrongMigrations.disable_check(:remove_index)
+    end
+  end
+
   def test_algorithm_copy
     skip unless mysql? || mariadb?
 

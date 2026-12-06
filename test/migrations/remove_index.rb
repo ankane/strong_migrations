@@ -4,6 +4,12 @@ class RemoveIndex < TestMigration
   end
 end
 
+class RemoveIndexPartitioned < TestMigration
+  def change
+    remove_index :items, :name
+  end
+end
+
 class RemoveIndexColumn < TestMigration
   def change
     remove_index :users, column: :name

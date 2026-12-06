@@ -460,7 +460,7 @@ module StrongMigrations
       options = args.extract_options!
       table, _ = args
 
-      if postgresql? && options[:algorithm] != :concurrently && !new_table?(table)
+      if postgresql? && options[:algorithm] != :concurrently && !new_table?(table) && !adapter.partitioned_table?(table)
         # avoid suggesting extra (invalid) args
         args = args[0..1] unless StrongMigrations.safe_by_default
 

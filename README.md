@@ -998,6 +998,8 @@ Postgres supports removing indexes concurrently, but removing them non-concurren
 StrongMigrations.enable_check(:remove_index)
 ```
 
+Note: Indexes on partitioned tables cannot be removed concurrently.
+
 ## Disable Checks
 
 Disable specific checks with:
