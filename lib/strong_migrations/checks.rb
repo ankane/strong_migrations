@@ -146,6 +146,10 @@ module StrongMigrations
       # safe to add non-concurrently to new tables (even after inserting data)
       # since the table won't be in use by the application
       if postgresql? && options[:algorithm] != :concurrently && !new_table?(table)
+        if adapter.partitioned_table?(table)
+          raise_error :add_index_partitioned
+        end
+
         if StrongMigrations.safe_by_default
           safe_add_index(*args, **options)
           throw :safe

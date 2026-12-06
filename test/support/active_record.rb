@@ -58,7 +58,7 @@ ActiveRecord::Schema.define do
     enable_extension "pgcrypto"
   end
 
-  [:users, :new_users, :orders, :devices, :cities_users].each do |table|
+  [:users, :new_users, :orders, :devices, :cities_users, :items].each do |table|
     drop_table(table) if table_exists?(table)
   end
 
@@ -82,6 +82,13 @@ ActiveRecord::Schema.define do
   end
 
   create_table :devices do |t|
+  end
+
+  if $adapter == "postgresql"
+    create_table :items, id: false, options: "PARTITION BY LIST (customer_id)" do |t|
+      t.integer :customer_id
+      t.string :name
+    end
   end
 end
 

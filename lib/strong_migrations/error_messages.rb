@@ -175,6 +175,13 @@ class %{migration_name} < ActiveRecord::Migration%{migration_suffix}
   end
 end",
 
+    add_index_partitioned:
+"Adding an index non-concurrently blocks writes. Instead:
+
+1. Add an index to the parent table only
+2. Add an index concurrently to each partition
+3. Attach each partition index to the parent index",
+
     remove_index:
 "Removing an index non-concurrently blocks writes. Instead, use:
 

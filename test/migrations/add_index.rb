@@ -4,6 +4,12 @@ class AddIndex < TestMigration
   end
 end
 
+class AddIndexPartitioned < TestMigration
+  def change
+    add_index :items, :name
+  end
+end
+
 class AddIndexes < TestMigration
   def change
     add_index :users, :name

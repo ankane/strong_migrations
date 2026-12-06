@@ -165,6 +165,10 @@ module StrongMigrations
         connection.check_constraints(table).select { |c| /\b#{Regexp.escape(column.to_s)}\b/.match?(c.expression) }
       end
 
+      def partitioned_table?(table)
+        select_all("SELECT relkind FROM pg_class WHERE oid = #{connection.quote(connection.quote_table_name(table))}::regclass").any? { |r| r["relkind"] == "p" }
+      end
+
       private
 
       def set_timeout(setting, timeout)
