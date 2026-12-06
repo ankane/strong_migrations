@@ -166,7 +166,7 @@ module StrongMigrations
       end
 
       def partitioned_table?(table)
-        select_all("SELECT relkind FROM pg_class WHERE oid = #{connection.quote(connection.quote_table_name(table))}::regclass").any? { |r| r["relkind"] == "p" }
+        select_all("SELECT relkind FROM pg_class WHERE oid = to_regclass(#{connection.quote(connection.quote_table_name(table))})").any? { |r| r["relkind"] == "p" }
       end
 
       private
