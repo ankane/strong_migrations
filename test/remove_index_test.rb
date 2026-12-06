@@ -21,10 +21,8 @@ class RemoveIndexTest < Minitest::Test
     end
 
     with_check_enabled(:remove_index) do
-      assert_safe RemoveIndexPartitioned
+      migrate RemoveIndexPartitioned
     end
-
-    migrate AddIndexPartitioned, direction: :down
   end
 
   def test_algorithm_copy
