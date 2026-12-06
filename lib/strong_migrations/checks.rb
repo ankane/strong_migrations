@@ -47,7 +47,7 @@ module StrongMigrations
       #
       # Active Record quotes default values except for procs
       # there is also a special case for uuid columns
-      # https://github.com/rails/rails/blob/v7.0.3.1/activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb#L92-L93
+      # https://github.com/rails/rails/blob/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb#L160-L161
       if !default.nil? && (!adapter.add_column_default_safe? || (volatile = (postgresql? && type.to_s == "uuid" && default.to_s.include?("()") && adapter.default_volatile?(default))))
         if options[:null] == false
           options = options.except(:null)
