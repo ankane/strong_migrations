@@ -4,7 +4,7 @@ class MultipleDatabasesTest < Minitest::Test
   def test_target_version
     skip unless postgresql?
 
-    with_target_version({primary: 12, animals: 16}) do
+    with_target_version({primary: 15, animals: 19}) do
       with_database(:primary) do
         # TODO use new check
         # assert_unsafe AddColumnDefault
@@ -17,7 +17,7 @@ class MultipleDatabasesTest < Minitest::Test
 
   def test_target_version_unconfigured
     error = assert_raises(StrongMigrations::Error) do
-      with_target_version({primary: 12}) do
+      with_target_version({primary: 15}) do
         with_database(:animals) do
           assert_safe AddColumnDefault
         end
