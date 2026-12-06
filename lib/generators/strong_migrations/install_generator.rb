@@ -24,9 +24,9 @@ module StrongMigrations
         when /mysql|trilogy/
           # could try to connect to database and check for MariaDB
           # but this should be fine
-          "8.4"
+          "9.7"
         else
-          "18"
+          "19"
         end
       end
 
