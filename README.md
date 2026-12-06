@@ -277,7 +277,7 @@ class AddIdToCitiesUsers < ActiveRecord::Migration[8.1]
 end
 ```
 
-With MySQL and MariaDB, this can also [generate different values on replicas](https://dev.mysql.com/doc/mysql-replication-excerpt/8.0/en/replication-features-auto-increment.html) if using statement-based replication.
+With MySQL and MariaDB, this can also [generate different values on replicas](https://dev.mysql.com/doc/refman/9.7/en/replication-features-auto-increment.html) if using statement-based replication.
 
 #### Good
 
