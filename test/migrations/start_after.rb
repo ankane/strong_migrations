@@ -4,6 +4,6 @@ class Version < TestMigration
   end
 
   def version
-    20170101000001
+    20260101000001
   end
 end
