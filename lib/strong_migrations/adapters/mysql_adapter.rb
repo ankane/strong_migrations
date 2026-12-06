@@ -59,7 +59,7 @@ module StrongMigrations
             # 1-255 = 1 byte, 256-65532 = 2 bytes, 65533+ = too big for varchar
 
             # account for charset
-            # https://dev.mysql.com/doc/refman/8.0/en/charset-mysql.html
+            # https://dev.mysql.com/doc/refman/9.7/en/charset-mysql.html
             # https://mariadb.com/kb/en/supported-character-sets-and-collations/
             sql = <<~SQL
               SELECT cs.MAXLEN
