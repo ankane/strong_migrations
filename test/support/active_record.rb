@@ -53,9 +53,6 @@ ActiveRecord::Schema.define do
 
     # for exclusion constraints
     enable_extension "btree_gist"
-
-    # for gen_random_uuid() in Postgres < 13
-    enable_extension "pgcrypto"
   end
 
   [:users, :new_users, :orders, :devices, :cities_users, :items].each do |table|
