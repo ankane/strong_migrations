@@ -19,7 +19,7 @@ class AddIndexTest < Minitest::Test
     end
   end
 
-  def test_non_currently_partitioned
+  def test_partitioned
     skip unless postgresql?
 
     assert_unsafe AddIndexPartitioned, "Add an index concurrently to each partition"
