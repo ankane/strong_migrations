@@ -5,15 +5,12 @@ class RemoveIndexTest < Minitest::Test
     skip unless postgresql?
     migrate AddIndexConcurrently
 
-    begin
-      StrongMigrations.enable_check(:remove_index)
+    with_check_enabled(:remove_index) do
       assert_unsafe RemoveIndex, "remove_index :users, :name, algorithm: :concurrently"
       assert_unsafe RemoveIndexExtraArguments, "remove_index :users, :name, algorithm: :concurrently"
       assert_unsafe RemoveIndexColumn
       assert_unsafe RemoveIndexName
       migrate RemoveIndexConcurrently
-    ensure
-      StrongMigrations.disable_check(:remove_index)
     end
   end
 
@@ -23,11 +20,8 @@ class RemoveIndexTest < Minitest::Test
       migrate AddIndexPartitioned
     end
 
-    begin
-      StrongMigrations.enable_check(:remove_index)
+    with_check_enabled(:remove_index) do
       assert_safe RemoveIndexPartitioned
-    ensure
-      StrongMigrations.disable_check(:remove_index)
     end
   end
 
@@ -69,5 +63,14 @@ class RemoveIndexTest < Minitest::Test
 
   def test_extra_arguments
     assert_argument_error RemoveIndexExtraArguments
+  end
+
+  private
+
+  def with_check_enabled(key)
+    StrongMigrations.enable_check(key)
+    yield
+  ensure
+    StrongMigrations.disable_check(key)
   end
 end
