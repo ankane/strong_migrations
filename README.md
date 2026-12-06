@@ -504,6 +504,12 @@ With [gindex](https://github.com/ankane/gindex), you can generate an index migra
 rails g index table column
 ```
 
+For partitioned tables:
+
+1. Add an index to the parent table only
+2. Add an index concurrently to each partition
+3. Attach each partition index to the parent index
+
 ### Adding a reference
 
 :turtle: Safe by default available
