@@ -287,21 +287,31 @@ module StrongMigrations
     def remove_invalid_index_if_needed(*args)
       options = args.extract_options!
 
-      return unless args.size == 2
+      if args.size == 2
+        table, columns = args
+        index_name = options.fetch(:name, connection.index_name(table, columns))
 
-      table, columns = args
-      index_name = options.fetch(:name, connection.index_name(table, columns))
+        # PostgreSQL normalizes expressions, so identify the target by name.
+        index = connection.indexes(table).find do |candidate|
+          candidate.defined_for?(nil, name: index_name, valid: false)
+        end
 
-      # ensures has same options as existing index
-      # check name instead of columns since expressions may not match exactly
-      # and name is ultimately what will conflict
-      # it probably makes sense to only check name in future
-      return unless connection.index_exists?(table, nil, **options.merge(name: index_name, valid: false))
-
-      @migration.say("Attempting to remove invalid index")
-      without_retries do
-        # TODO pass index schema for extra safety?
-        @migration.remove_index(table, **{name: index_name}.merge(options.slice(:algorithm)))
+        if index
+          # it probably makes sense to only check name in future
+          if index.defined_for?(nil, **options.merge(name: index_name, valid: false))
+            @migration.say("Attempting to remove invalid index")
+            without_retries do
+              # TODO pass index schema for extra safety?
+              @migration.remove_index(table, **{name: index_name}.merge(options.slice(:algorithm)))
+            end
+          elsif options[:if_not_exists] && !connection.is_a?(ActiveRecord::Migration::CommandRecorder)
+            @migration.stop! <<~MSG, header: "Invalid index"
+              An invalid index named #{index_name.to_s.inspect} exists with different options.
+              The if_not_exists option would skip index creation.
+              Remove the invalid index or change the migration's options or index name before retrying.
+            MSG
+          end
+        end
       end
     end
   end

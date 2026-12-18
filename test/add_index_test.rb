@@ -174,4 +174,101 @@ class AddIndexTest < Minitest::Test
 
     migrate AddIndexConcurrentlyExpression, direction: :down
   end
+
+  def test_remove_invalid_indexes_if_not_exists
+    skip unless postgresql?
+
+    create_invalid_index
+    with_option(:remove_invalid_indexes, true) do
+      migrate AddIndexConcurrentlyIfNotExists
+    end
+
+    assert ActiveRecord::Base.connection.index_exists?(:users, :name, valid: true)
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  def test_remove_invalid_indexes_if_not_exists_different_options
+    skip unless postgresql?
+
+    create_invalid_index
+    connection = ActiveRecord::Base.connection
+    oid = connection.select_value("SELECT 'index_users_on_name'::regclass::oid")
+
+    with_option(:remove_invalid_indexes, true) do
+      assert_unsafe AddIndexConcurrentlyUniqueIfNotExists, "invalid index"
+    end
+
+    assert_equal oid, connection.select_value("SELECT 'index_users_on_name'::regclass::oid")
+    assert connection.index_exists?(:users, :name, unique: false, valid: false)
+    assert_empty schema_migration.normalized_versions
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  def test_remove_invalid_indexes_if_not_exists_different_options_revert
+    skip unless postgresql?
+
+    create_invalid_index
+    with_option(:remove_invalid_indexes, true) do
+      assert_safe RevertAddIndexConcurrentlyUniqueIfNotExists, direction: :up
+    end
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  def test_remove_invalid_indexes_disabled_if_not_exists
+    skip unless postgresql?
+
+    create_invalid_index
+    with_option(:remove_invalid_indexes, false) do
+      migrate AddIndexConcurrentlyUniqueIfNotExists
+    end
+
+    assert ActiveRecord::Base.connection.index_exists?(:users, :name, unique: false, valid: false)
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  def test_remove_invalid_indexes_nested_revert_replacement
+    skip unless postgresql?
+
+    create_invalid_index
+    with_option(:remove_invalid_indexes, true) do
+      migrate NestedRevertReplaceIndexConcurrently, direction: :up
+    end
+
+    assert ActiveRecord::Base.connection.index_exists?(:users, :name, unique: true, valid: true)
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  def test_remove_invalid_indexes_valid_if_not_exists
+    skip unless postgresql?
+
+    migrate AddIndexConcurrently
+    connection = ActiveRecord::Base.connection
+    oid = connection.select_value("SELECT 'index_users_on_name'::regclass::oid")
+
+    with_option(:remove_invalid_indexes, true) do
+      assert_safe AddIndexConcurrentlyUniqueIfNotExists, direction: :up
+    end
+
+    assert_equal oid, connection.select_value("SELECT 'index_users_on_name'::regclass::oid")
+    assert connection.index_exists?(:users, :name, unique: false, valid: true)
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
+  private
+
+  def create_invalid_index
+    with_locked_table("users") do
+      with_lock_timeout(0.1) do
+        assert_raises(ActiveRecord::LockWaitTimeout) do
+          migrate AddIndexConcurrently
+        end
+      end
+    end
+  end
 end

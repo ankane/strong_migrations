@@ -55,6 +55,27 @@ class SafeByDefaultTest < Minitest::Test
     end
   end
 
+  def test_add_index_invalid_if_not_exists
+    skip unless postgresql?
+
+    with_locked_table("users") do
+      with_lock_timeout(0.1) do
+        assert_raises(ActiveRecord::LockWaitTimeout) do
+          migrate AddIndexes
+        end
+      end
+    end
+
+    with_option(:remove_invalid_indexes, true) do
+      assert_unsafe AddIndexUniqueIfNotExists, "invalid index"
+    end
+
+    assert ActiveRecord::Base.connection.index_exists?(:users, :name, unique: false, valid: false)
+    assert_empty schema_migration.normalized_versions
+  ensure
+    ActiveRecord::Base.connection.remove_index(:users, name: "index_users_on_name", if_exists: true) if postgresql?
+  end
+
   def test_add_index_extra_arguments
     assert_argument_error AddIndexExtraArguments
   end

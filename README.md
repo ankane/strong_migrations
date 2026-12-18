@@ -1111,6 +1111,8 @@ To automatically remove the invalid index when the migration runs again, use:
 StrongMigrations.remove_invalid_indexes = true
 ```
 
+When recovery is enabled, an invalid index that fails Active Record's option checks raises an error with `if_not_exists: true`. Remove the invalid index or change the migration's options or index name before retrying. `safety_assured` does not bypass recovery.
+
 ## Lock Timeout Retries
 
 Note: This feature is experimental.

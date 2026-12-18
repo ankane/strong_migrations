@@ -23,6 +23,12 @@ class AddIndexUnique < TestMigration
   end
 end
 
+class AddIndexUniqueIfNotExists < TestMigration
+  def change
+    add_index :users, :name, unique: true, if_not_exists: true
+  end
+end
+
 class AddIndexUp < TestMigration
   def self.up
     add_index :users, :name
@@ -46,6 +52,45 @@ class AddIndexConcurrentlyExpression < TestMigration
 
   def change
     add_index :users, "lower(name)", algorithm: :concurrently
+  end
+end
+
+class AddIndexConcurrentlyIfNotExists < TestMigration
+  disable_ddl_transaction!
+
+  def change
+    add_index :users, :name, algorithm: :concurrently, if_not_exists: true
+  end
+end
+
+class AddIndexConcurrentlyUniqueIfNotExists < TestMigration
+  disable_ddl_transaction!
+
+  def change
+    add_index :users, :name, algorithm: :concurrently, unique: true, if_not_exists: true
+  end
+end
+
+class RevertAddIndexConcurrentlyUniqueIfNotExists < TestMigration
+  disable_ddl_transaction!
+
+  def change
+    revert do
+      add_index :users, :name, algorithm: :concurrently, unique: true, if_not_exists: true
+    end
+  end
+end
+
+class NestedRevertReplaceIndexConcurrently < TestMigration
+  disable_ddl_transaction!
+
+  def change
+    revert do
+      revert do
+        remove_index :users, :name, algorithm: :concurrently
+        add_index :users, :name, algorithm: :concurrently, unique: true, if_not_exists: true
+      end
+    end
   end
 end
 
