@@ -85,8 +85,12 @@ class AddReferenceAlgorithmCopy < TestMigration
 end
 
 class AddReferenceAlgorithmInstant < TestMigration
-  def change
+  def up
     add_reference :users, :device, algorithm: :instant
+  end
+
+  def down
+    remove_reference :users, :device
   end
 end
 
