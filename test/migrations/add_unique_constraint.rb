@@ -13,7 +13,7 @@ class AddUniqueConstraintUsingIndex < TestMigration
   end
 
   def down
-    remove_unique_constraint :users, :name
+    remove_unique_constraint :users, using_index: "index_users_on_name"
   end
 end
 
