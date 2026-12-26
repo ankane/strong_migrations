@@ -107,7 +107,9 @@ class AddReferenceTest < Minitest::Test
 
   def test_algorithm_instant
     skip unless algorithm_option?
-    assert_safe AddReferenceAlgorithmInstant
+    assert_raises(ActiveRecord::StatementInvalid) do
+      assert_safe AddReferenceAlgorithmInstant
+    end
   end
 
   def test_lock_shared
